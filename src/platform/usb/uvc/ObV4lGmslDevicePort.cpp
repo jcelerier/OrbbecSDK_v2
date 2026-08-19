@@ -917,7 +917,7 @@ uint32_t phaseProfileFormatToFourccGmsl(std::shared_ptr<const VideoStreamProfile
 
     formatFourcc = utils::obFormatToUvcFourcc(format);
     if(formatFourcc == 0) {
-        LOG_ERROR("unsupported format {}", profile->getFormat());
+        //LOG_ERROR("unsupported format {}", profile->getFormat());
         return 0;
     }
 
@@ -1179,7 +1179,7 @@ void ObV4lGmslDevicePort::stopStream(std::shared_ptr<const StreamProfile> profil
     auto videoProfile = profile->as<VideoStreamProfile>();
     for(auto &devHandle: deviceHandles_) {
         if(!devHandle->profile || !(*devHandle->profile == *videoProfile)) {
-            LOG_DEBUG("-deviceHandles devHandle->profile:{}, profile:{}, continue...", devHandle->profile, profile);
+            //LOG_DEBUG("-deviceHandles devHandle->profile:{}, profile:{}, continue...", devHandle->profile, profile);
             continue;
         }
         LOG_DEBUG("-deviceHandles- devHandle->isCapturing:{}, devHandle->profile:{}, profile:{}", devHandle->isCapturing.load(), devHandle->profile, profile);

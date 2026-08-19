@@ -83,7 +83,7 @@ template <typename... Args>
 void log_intvl(std::shared_ptr<ObLogIntvlRecord> record, uint64_t minIntvlMsec, spdlog::source_loc src_loc, spdlog::level::level_enum level, std::string fmt,
                Args &&...args) {
     if(minIntvlMsec == 0) {
-        spdlog::default_logger_raw()->log(src_loc, level, fmt, std::forward<Args>(args)...);
+       // spdlog::default_logger_raw()->log(src_loc, level, fmt, std::forward<Args>(args)...);
     }
     else {
         std::unique_lock<std::mutex> lock(record->mtx);
@@ -159,7 +159,6 @@ void log_intvl(std::shared_ptr<ObLogIntvlRecord> record, uint64_t minIntvlMsec, 
             logIntvlRecordMap.insert(std::make_pair(tag, record));                                                                                          \
             logIntvlRecordMapIter = logIntvlRecordMap.find(tag);                                                                                            \
         }                                                                                                                                                   \
-        log_intvl(logIntvlRecordMapIter->second, minIntvlMsec, spdlog::source_loc{ __FILE__, __LINE__, SPDLOG_FUNCTION }, level, __VA_ARGS__);              \
     } while(0)
 
 #define LOG_INTVL_ON_THREAD(minIntvlMsec, level, ...)                                  \

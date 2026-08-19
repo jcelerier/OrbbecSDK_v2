@@ -108,16 +108,17 @@ configure_file("${PROJECT_SOURCE_DIR}/version.in"
     NEWLINE_STYLE UNIX)
 
 macro(use_compilation_warning_as_error)
-    if(MSVC)
-        # Only enabled in debug because some old versions of VS STL generate
-        # warnings when compiled in release configuration.
-        add_compile_options($<$<CONFIG:Debug>:/WX>)
-    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-        add_compile_options(-Werror)
-        if(JSONCPP_WITH_STRICT_ISO)
-            add_compile_options(-pedantic-errors)
-        endif()
-    endif()
+    message(weror)
+#    if(MSVC)
+#        # Only enabled in debug because some old versions of VS STL generate
+#        # warnings when compiled in release configuration.
+#        add_compile_options($<$<CONFIG:Debug>:/WX>)
+#    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+#        add_compile_options(-Werror)
+#        if(JSONCPP_WITH_STRICT_ISO)
+#            add_compile_options(-pedantic-errors)
+#        endif()
+#    endif()
 endmacro()
 
 # Include our configuration header

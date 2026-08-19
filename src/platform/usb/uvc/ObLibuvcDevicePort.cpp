@@ -106,8 +106,8 @@ void ObLibuvcDevicePort::startStream(std::shared_ptr<const StreamProfile> profil
             break;
         }
     }
-    LOG_DEBUG("playProfile: infIndex={0}, selected_format.width={1}, height={2}, format={3}", (uint32_t)portInfo_->infIndex, videoProfile->getWidth(),
-              videoProfile->getHeight(), videoProfile->getFormat());
+    //LOG_DEBUG("playProfile: infIndex={0}, selected_format.width={1}, height={2}, format={3}", (uint32_t)portInfo_->infIndex, videoProfile->getWidth(),
+    //          videoProfile->getHeight(), videoProfile->getFormat());
 
     if(!foundProfile) {
         throw std::runtime_error("Failed to find supported format!");

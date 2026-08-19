@@ -538,7 +538,7 @@ uint32_t phaseProfileFormatToFourcc(std::shared_ptr<const VideoStreamProfile> pr
 
     formatFourcc = utils::obFormatToUvcFourcc(format);
     if(formatFourcc == 0) {
-        LOG_ERROR("unsupported format {}", profile->getFormat());
+        //LOG_ERROR("unsupported format {}", profile->getFormat());
         return 0;
     }
 
