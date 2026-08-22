@@ -32,6 +32,7 @@ option(OB_ENABLE_BOLT_OPENGL_COMPAT "Enable OpenGL compatibility mode for Femto 
 
 # tools options
 option(OB_ENABLE_SANITIZER "Enable sanitizer options" OFF)
+option(OB_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" ON)
 option(OB_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
 
 if(OB_BUILD_USB_PAL)

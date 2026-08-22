@@ -89,6 +89,12 @@ private:
     spdlog::sink_ptr fileSink_;
     spdlog::sink_ptr callbackSink_;
 
-    std::shared_ptr<spdlog::details::registry> spdlogRegistry_;  // handle spdlog registry instance to control it's life cycle
+    // A reference, not a shared_ptr.
+    //
+    // spdlog dropped details::registry::instance_ptr() after 1.14; the registry
+    // is now a plain function-local static reached through instance(). Holding
+    // it was only ever about keeping the registry alive past this object, which
+    // a function-local static does on its own.
+    spdlog::details::registry &spdlogRegistry_;
 };
 }  // namespace libobsensor

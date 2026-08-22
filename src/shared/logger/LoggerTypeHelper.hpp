@@ -4,21 +4,33 @@
 #pragma once
 
 #include <sstream>
-#include <spdlog/fmt/bundled/format.h>
+#include <spdlog/fmt/fmt.h>
 #include "utils/PublicTypeHelper.hpp"
 
-#define OB_LOG_FORMATTER(type)                                                                                        \
-    namespace fmt {                                                                                                   \
-    template <> struct formatter<type> {                                                                              \
-        constexpr auto parse(format_parse_context &ctx) -> decltype(ctx.begin()) {                                    \
-            return ctx.end();                                                                                         \
-        }                                                                                                             \
-        template <typename FormatContext> auto format(const type &input, FormatContext &ctx) -> decltype(ctx.out()) { \
-            std::ostringstream oss;                                                                                   \
-            oss << input;                                                                                             \
-            return format_to(ctx.out(), "{}", oss.str());                                                             \
-        }                                                                                                             \
-    };                                                                                                                \
+// format() is const, and format_to is qualified.
+//
+// fmt 10 made both mandatory: a non-const format() no longer matches the
+// formatter concept, so every one of these silently stopped being used and the
+// build fails inside fmt with "no matching member function for call to
+// 'format'". Unqualified format_to also stopped resolving, because the argument
+// is a fmt appender rather than something in namespace fmt.
+//
+// spdlog/fmt/fmt.h rather than spdlog/fmt/bundled/format.h: the bundled copy is
+// not there when spdlog is used with SPDLOG_FMT_EXTERNAL, which is how ossia
+// score builds it.
+#define OB_LOG_FORMATTER(type)                                                                                  \
+    namespace fmt {                                                                                             \
+    template <> struct formatter<type> {                                                                        \
+        constexpr auto parse(format_parse_context &ctx) -> decltype(ctx.begin()) {                              \
+            return ctx.end();                                                                                   \
+        }                                                                                                       \
+        template <typename FormatContext>                                                                       \
+        auto format(const type &input, FormatContext &ctx) const -> decltype(ctx.out()) {                       \
+            std::ostringstream oss;                                                                             \
+            oss << input;                                                                                       \
+            return fmt::format_to(ctx.out(), "{}", oss.str());                                                  \
+        }                                                                                                       \
+    };                                                                                                          \
     }
 
 OB_LOG_FORMATTER(OBFormat)

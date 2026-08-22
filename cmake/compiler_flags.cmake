@@ -42,7 +42,7 @@ if ("${CMAKE_C_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_C_COMPILER_ID}" STREQU
         list(APPEND CLANG_ALL_WARNINGS "-Wno-extra-semi-stmt") # Allow semi-colons to be used after #define's
         list(APPEND CLANG_ALL_WARNINGS "-Wno-atomic-implicit-seq-cst") # Allow use of __sync_add_and_fetch() atomic
     endif()
-    if(NOT "${CMAKE_C_COMPILER_ID}" STREQUAL "AppleClang")
+    if(NOT "${CMAKE_C_COMPILER_ID}" STREQUAL "AppleClang" AND OB_WARNINGS_AS_ERRORS)
         set(CLANG_WARNINGS_AS_ERRORS "-Werror")
     endif()
     add_compile_options(${CLANG_ALL_WARNINGS})
@@ -109,11 +109,11 @@ if ("${CMAKE_C_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_C_COMPILER_ID}" STREQU
 elseif ("${CMAKE_C_COMPILER_ID}" STREQUAL "GNU")
     set(GNU_ALL_WARNINGS "-Wall" "-Wextra")
     list(APPEND GNU_ALL_WARNINGS "-Wno-missing-field-initializers") # Allow c structs without all fields initialized
-    set(GNU_WARNINGS_AS_ERRORS "-Werror")
+    set(GNU_WARNINGS_AS_ERRORS "$<$<BOOL:${OB_WARNINGS_AS_ERRORS}>:-Werror>")
     add_compile_options(${GNU_ALL_WARNINGS})
     # Check if the GCC compiler version is 5.0 or newer.
     if (CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL "5.0")
-        set(GNU_WARNINGS_AS_ERRORS "-Werror")
+        set(GNU_WARNINGS_AS_ERRORS "$<$<BOOL:${OB_WARNINGS_AS_ERRORS}>:-Werror>")
         add_compile_options(${GNU_WARNINGS_AS_ERRORS})
     else()
         # For older versions (e.g., 4.9.x), do not set -Werror to avoid issues with older toolchains.
